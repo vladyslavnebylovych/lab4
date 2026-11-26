@@ -1,4 +1,4 @@
-(function (window) {
+(function (global) {
     var SortLibrary = {};
 
     function handleSparseArray(arr) {
@@ -188,6 +188,10 @@
         return result;
     };
 
-    // Експорт у глобальну область видимості
-    window.SortLibrary = SortLibrary;
-})(window);
+    // Експорт у глобальну область видимості (браузер або Node/Programiz)
+    global.SortLibrary = SortLibrary;
+})(typeof window !== "undefined" ? window : globalThis);
+
+// Перевірка роботи в Programiz:
+console.log(SortLibrary.bubbleSort([5, 2, 9, 1, 7], true));
+console.log(SortLibrary.quickSort([5, 2, 9, 1, 7], false));
